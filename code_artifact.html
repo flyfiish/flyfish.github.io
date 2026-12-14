@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>厦门大学实验动物中心 — 安全运行基础知识刷题系统</title>
+  <!-- 引入 Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            skyaccent: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* 填空题内联输入框样式 */
+    .blank-input {
+      display: inline-block;
+      min-width: 110px;
+      max-width: 180px;
+      border: none;
+      border-bottom: 2px solid #94a3b8;
+      background-color: #f1f5f9;
+      padding: 2px 8px;
+      margin: 2px 4px;
+      border-radius: 6px 6px 0 0;
+      font-weight: 600;
+      color: #1e40af;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .blank-input:focus {
+      outline: none;
+      border-bottom-color: #0ea5e9;
+      background-color: #e0f2fe;
+    }
+    .blank-input.correct {
+      border-bottom-color: #10b981;
+      background-color: #ecfdf5;
+      color: #047857;
+    }
+    .blank-input.wrong {
+      border-bottom-color: #ef4444;
+      background-color: #fef2f2;
+      color: #b91c1c;
+    }
+    /* 多空单选下拉框样式 */
+    .inline-select {
+      display: inline-block;
+      border: 1.5px solid #cbd5e1;
+      background-color: #f8fafc;
+      padding: 3px 26px 3px 10px;
+      margin: 2px 4px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #1e40af;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .inline-select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+    .inline-select.correct {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+      color: #047857;
+    }
+    .inline-select.wrong {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+      color: #b91c1c;
+    }
+    /* 卡片高亮闪烁动画（跳转定位时） */
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+    .pulse-focus {
+      animation: highlightPulse 1s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- 品牌标题 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-800 to-skyaccent-500 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+              厦门大学实验动物中心
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              屏障与普通环境安全运行基础知识刷题系统 · R2_12-08
+            </p>
+          </div>
+        </div>
+
+        <!-- 四大核心模式切换 -->
+        <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl" id="mode-nav">
+          <button data-mode="practice" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+            顺序刷题
+          </button>
+          <button data-mode="exam" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+            全真模考
+          </button>
+          <button data-mode="memorize" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+            背题模式
+          </button>
+          <button data-mode="wrong" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>错题本</span>
+            <span id="wrong-count-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 font-bold">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- 状态与操作栏 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 pt-1 border-t border-slate-100 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <!-- 进度/正确率统计 -->
+          <div class="flex items-center gap-2">
+            <span class="text-slate-500">已作答:</span>
+            <span id="stat-answered" class="font-bold text-ocean-800">0/65</span>
+          </div>
+          <div class="flex items-center gap-2" id="stat-accuracy-wrap">
+            <span class="text-slate-500">当前正确率:</span>
+            <span id="stat-accuracy" class="font-bold text-emerald-600">--</span>
+          </div>
+          <!-- 模拟考倒计时 -->
+          <div id="exam-timer-box" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ocean-50 border border-ocean-200 text-ocean-800 font-mono font-bold">
+            <svg class="w-4 h-4 text-skyaccent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="exam-timer-text">40:00</span>
+          </div>
+        </div>
+
+        <!-- 右侧快捷操作 -->
+        <div class="flex items-center gap-2">
+          <button id="btn-submit-exam" class="hidden px-3.5 py-1.5 rounded-lg bg-ocean-800 hover:bg-ocean-900 text-white font-semibold shadow-sm transition-all text-xs sm:text-sm">
+            交卷并评分
+          </button>
+          <button id="btn-reset-current" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 font-medium transition-all text-xs sm:text-sm">
+            重置当前作答
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体布局：左侧题目区 + 右侧悬浮答题卡 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- 左侧：筛选栏 + 成绩报告 + 题目列表 -->
+      <div class="flex-1 w-full min-w-0 space-y-5">
+
+        <!-- 模式说明与题型筛选条 -->
+        <div id="toolbar-card" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="mode-title" class="text-base font-bold text-slate-900">顺序刷题（即时判分）</h2>
+              <p id="mode-desc" class="text-xs text-slate-500 mt-0.5">共65题，按题型筛选练习，作答后立即核对标准答案与教材依据。</p>
+            </div>
+            <!-- 题型筛选器（顺序刷题/背题模式可见） -->
+            <div id="type-filter-group" class="flex flex-wrap gap-1.5">
+              <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">全部 (65)</button>
+              <button data-filter="fill" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">填空 (5)</button>
+              <button data-filter="single" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">单选 (12)</button>
+              <button data-filter="multi" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">不定项 (12)</button>
+              <button data-filter="tf" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">判断 (36)</button>
+            </div>
+            <!-- 错题本专属操作按钮 -->
+            <div id="wrong-book-actions" class="hidden flex items-center gap-2">
+              <button id="btn-clear-wrong" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-all">
+                清空错题本
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模拟考成绩报告卡片（交卷后显示） -->
+        <div id="exam-report-card" class="hidden bg-white rounded-2xl border-2 border-ocean-200 shadow-md overflow-hidden">
+          <div class="bg-gradient-to-r from-ocean-800 to-skyaccent-600 px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-ocean-100 font-semibold">全真模拟考试成绩报告</span>
+              <h3 class="text-xl font-bold mt-0.5" id="report-grade-label">考试已完成</h3>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="report-total-score" class="text-4xl font-extrabold">0</span>
+              <span class="text-sm text-ocean-100">/ 100 分</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="report-breakdown">
+              <!-- 动态生成各题型得分 -->
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+              <div id="report-time-used">用时：--</div>
+              <div class="flex items-center gap-2">
+                <span class="text-rose-600 font-medium">答错题目已自动收录至错题本</span>
+                <button id="btn-retake-exam" class="px-3 py-1.5 rounded-lg bg-ocean-800 hover:bg-ocean-900 text-white font-semibold transition-all">
+                  重新开始模考
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 题目容器 -->
+        <div id="questions-container" class="space-y-4">
+          <!-- 动态渲染题目 -->
+        </div>
+
+        <!-- 空状态提示（错题本为空时） -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800">错题本目前空空如也</h3>
+          <p class="text-sm text-slate-500 mt-1">在「顺序刷题」或「全真模考」中答错的题目会自动收录到这里，方便针对性复习。</p>
+          <button onclick="switchMode('practice')" class="mt-5 px-4 py-2 rounded-xl bg-ocean-800 hover:bg-ocean-900 text-white text-sm font-semibold transition-all">
+            去顺序刷题
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 右侧：桌面端固定悬浮答题卡 -->
+      <aside class="hidden lg:block w-72 shrink-0 sticky top-32">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 max-h-[calc(100vh-9rem)] overflow-y-auto">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-ocean-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              答题卡
+            </h3>
+            <span class="text-[11px] text-slate-400">点击题号定位</span>
+          </div>
+          <!-- 图例 -->
+          <div class="grid grid-cols-4 gap-1 text-[11px] text-slate-500 mb-4">
+            <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span>未答</div>
+            <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-skyaccent-500 inline-block"></span>已答</div>
+            <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>正确</div>
+            <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>错误</div>
+          </div>
+          <div id="desktop-answer-sheet" class="space-y-4">
+            <!-- 动态渲染答题卡 -->
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 移动端底部悬浮答题卡按钮 -->
+  <div class="lg:hidden fixed bottom-4 right-4 z-40">
+    <button id="btn-mobile-sheet" class="flex items-center gap-2 px-4 py-3 rounded-full bg-ocean-800 text-white shadow-lg hover:bg-ocean-900 transition-all font-semibold text-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+      </svg>
+      <span>答题卡</span>
+    </button>
+  </div>
+
+  <!-- 移动端答题卡抽屉 -->
+  <div id="mobile-sheet-drawer" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div id="mobile-sheet-backdrop" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+    <div class="absolute bottom-0 inset-x-0 bg-white rounded-t-3xl shadow-2xl max-h-[75vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 class="font-bold text-slate-800">答题卡（点击题号跳转）</h3>
+        <button id="btn-close-mobile-sheet" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="px-5 py-2 flex items-center gap-4 text-xs text-slate-500 border-b border-slate-50">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span>未答</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-skyaccent-500 inline-block"></span>已答</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>正确</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>错误</span>
+      </div>
+      <div id="mobile-answer-sheet" class="p-5 overflow-y-auto space-y-4">
+        <!-- 动态渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 自定义确认弹窗（替代 confirm / alert） -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-xs" onclick="closeModal()"></div>
+    <div class="relative bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-100">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900">确认操作</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="modal-cancel" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition-all">
+          取消
+        </button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-ocean-800 hover:bg-ocean-900 text-white text-sm font-semibold transition-all">
+          确定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-medium shadow-lg"></div>
+  </div>
+
+  <footer class="mt-10 py-6 border-t border-slate-200 bg-white text-center text-xs text-slate-400">
+    依据《厦门大学实验动物中心——屏障环境和普通环境动物实验室安全运行基础知识 R2_12-08》整理 · 仅供学习与考前自测使用
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 完整题库数据（共65题，满分100分）
+     *    - fill: 5大题 (20空，每空1分，共20分)
+     *    - single: 12题 (前8题每题2分，后4题每题1分，共20分)
+     *    - multi: 12题 (每题2分，共24分)
+     *    - tf: 36题 (每题1分，共36分)
+     * =========================================================================
+     */
+    const QUESTIONS = [
+      // ==================== 一、填空题 (5大题，20空，20分) ====================
+      {
+        id: 'F1',
+        type: 'fill',
+        num: 1,
+        score: 4,
+        title: '时间管理与门禁开放',
+        text: '实验动物中心准许实验人员进入实验室的时间为每天【空1】，超过【空2】进入需要申请，所有门禁卡统一关闭时间为【空3】；工作人员周末及节假日服务时间为【空4】。（填写时间段或时间点，如 8:00-18:00）',
+        blanks: [
+          { display: '8:00-18:00', accepts: ['8:00-18:00', '8:00~18:00', '08:00-18:00', '08:00~18:00', '8点-18点', '8点到18点'] },
+          { display: '18:00', accepts: ['18:00', '18点', '18时', '下午6点', '6:00'] },
+          { display: '18:30', accepts: ['18:30', '18点30', '18点半', '18时30分'] },
+          { display: '9:00-17:00', accepts: ['9:00-17:00', '9:00~17:00', '09:00-17:00', '09:00~17:00', '9点-17点'] }
+        ],
+        explanation: '教材二、15-16条规定，准许进入时间8:00~18:00，超过18:00需申请，门禁卡18:30关闭；周末节假日服务时间9:00~17:00（工作日8:00~18:00，中午12:00~14:00员工休息）。'
+      },
+      {
+        id: 'F2',
+        type: 'fill',
+        num: 2,
+        score: 5,
+        title: '五色鼠笼标签含义',
+        text: '鼠笼标签颜色含义：红色标签代表【空1】；黄色标签代表【空2】；粉红色标签代表不需要工作人员【空3】并标明日期及其他交代事项；蓝色标签代表该笼小鼠需要同区或跨区【空4】；E、F、K1、K2区和G观察室需要饲喂高脂饲料、保存尸体或禁食等特殊要求应贴【空5】标签。',
+        blanks: [
+          { display: '警告分笼', accepts: ['警告分笼', '分笼'] },
+          { display: '有小鼠死亡', accepts: ['有小鼠死亡', '小鼠死亡', '死亡'] },
+          { display: '换笼', accepts: ['换笼'] },
+          { display: '转运', accepts: ['转运', '转移'] },
+          { display: '绿色', accepts: ['绿色', '绿'] }
+        ],
+        explanation: '教材六、5-6条详细规定了红、黄、粉、蓝、绿五种标签的用途。'
+      },
+      {
+        id: 'F3',
+        type: 'fill',
+        num: 3,
+        score: 3,
+        title: '培训承诺书与观察室间隔',
+        text: '实验人员报名参加现场培训时，必须上传个人照片和导师签字的《课题组遵守动物实验【空1】》；当天进入各学院动物观察室后，必须间隔【空2】小时后方可进入实验动物中心，违规按扣5分停卡【空3】天处罚。',
+        blanks: [
+          { display: '伦理承诺书', accepts: ['伦理承诺书', '动物伦理承诺书'] },
+          { display: '48', accepts: ['48', '四十八'] },
+          { display: '30', accepts: ['30', '三十'] }
+        ],
+        explanation: '教材一、2条及二、4、17条规定，须上传《课题组遵守动物实验动物伦理承诺书》；当天进各学院动物观察室后须间隔48小时才能进实验动物中心，违规扣5分停卡30天。'
+      },
+      {
+        id: 'F4',
+        type: 'fill',
+        num: 4,
+        score: 4,
+        title: '预约与消毒时间',
+        text: '所有房间微信群小程序每日上午【空1】开放第二天预约；每周【空2】上午8:00~10:30为各区全面消毒时间，禁止进入饲养室；值班人员每天下午【空3】后会对一更、二更、缓冲室、操作室等进行清洁和喷雾消毒；二更内风淋室自动风淋时间为【空4】秒。',
+        blanks: [
+          { display: '9:00', accepts: ['9:00', '09:00', '9点', '9时'] },
+          { display: '三', accepts: ['三', '3', '周三', '星期三'] },
+          { display: '5:30', accepts: ['5:30', '17:30', '5点半', '5点30', '17点30', '17点半'] },
+          { display: '60', accepts: ['60', '六十'] }
+        ],
+        explanation: '教材二、12、18、20条及四、13条。'
+      },
+      {
+        id: 'F5',
+        type: 'fill',
+        num: 5,
+        score: 4,
+        title: '外出笼盒借用须知（2026年6月4日施行）',
+        text: '根据《实验动物中心外出笼盒借用须知》，外出笼盒借用期限为自借出之日起【空1】日内（含当日）归还并完成清洗；使用范围仅限厦门大学【空2】校区内，动物转运应尽量在【空3】小时内完成；借用期间损坏或遗失的，按标准价格【空4】元/套赔偿。',
+        blanks: [
+          { display: '7', accepts: ['7', '七'] },
+          { display: '翔安', accepts: ['翔安', '翔安校区'] },
+          { display: '1', accepts: ['1', '一'] },
+          { display: '20', accepts: ['20', '二十'] }
+        ],
+        explanation: '教材补充材料第四条、第七条规定：7日内归还并清洗，仅限翔安校区内使用，转运尽量1小时内完成，损坏遗失按20元/套赔偿。'
+      },
+
+      // ==================== 二、单选题 (12题，共20分) ====================
+      {
+        id: 'S1',
+        type: 'single',
+        num: 1,
+        score: 2,
+        multiBlank: true,
+        unorderedBlanks: true, // 支持 B 和 C 顺序互换
+        text: '暂存于屏障环境冰箱里的物品必须标明物品名称、【空1】和【空2】，信息不全会随时被扔掉，冰箱每月至少清理一次。',
+        options: [
+          { key: 'A', label: '课题组名' },
+          { key: 'B', label: '使用者姓名' },
+          { key: 'C', label: '放置日期' },
+          { key: 'D', label: '房间号' },
+          { key: 'E', label: '伦理号' }
+        ],
+        answer: ['B', 'C'],
+        explanation: '教材六、2条：屏障环境内冰箱物品必须写上物品名称、姓名、放置日期，每月至少清理一次。'
+      },
+      {
+        id: 'S2',
+        type: 'single',
+        num: 2,
+        score: 2,
+        multiBlank: false,
+        text: '每周（ ）上午8:00~10:30为实验动物中心各区全面消毒时间，禁止该时间段进入动物饲养室。',
+        options: [
+          { key: 'A', label: '周二' },
+          { key: 'B', label: '周三' },
+          { key: 'C', label: '周四' },
+          { key: 'D', label: '周五' }
+        ],
+        answer: 'B',
+        explanation: '教材二、18条：每周三上午8:00~10:30为全面消毒时间。'
+      },
+      {
+        id: 'S3',
+        type: 'single',
+        num: 3,
+        score: 2,
+        multiBlank: false,
+        text: '实验要求高压灭菌的物品应至少提前1天送到待灭菌物品处；若周末需要使用的高压灭菌物品，最迟应在本（ ）送到。',
+        options: [
+          { key: 'A', label: '周四上午11:00前' },
+          { key: 'B', label: '周四下午3:00前' },
+          { key: 'C', label: '周五上午11:00前' },
+          { key: 'D', label: '周五下午3:00前' }
+        ],
+        answer: 'B',
+        explanation: '教材三、3条：周末需要使用到的高压灭菌物品，最迟应在本周四下午3:00前送到。'
+      },
+      {
+        id: 'S4',
+        type: 'single',
+        num: 4,
+        score: 2,
+        multiBlank: false,
+        text: '所有物品传递到屏障区内需由工作人员操作，经消毒水喷雾、浸泡后放到传递窗开启紫外灯照射（ ）分钟（自动关闭）才能取出拿到实验室。',
+        options: [
+          { key: 'A', label: '10' },
+          { key: 'B', label: '15' },
+          { key: 'C', label: '30' },
+          { key: 'D', label: '60' }
+        ],
+        answer: 'C',
+        explanation: '教材三、1条：传递窗开启紫外灯照射30分钟（会自动关闭）才能取出。'
+      },
+      {
+        id: 'S5',
+        type: 'single',
+        num: 5,
+        score: 2,
+        multiBlank: true,
+        text: '饲养间不锈钢平板架每层只能放【空1】个小鼠普通笼盒，超过一个按原饲养费【空2】倍处罚；每间地面不得饲养动物，否则每笼按原饲养费【空3】倍处罚。',
+        options: [
+          { key: 'A', label: '8' },
+          { key: 'B', label: '9' },
+          { key: 'C', label: '10' },
+          { key: 'D', label: '50' },
+          { key: 'E', label: '100' }
+        ],
+        answer: ['B', 'C', 'E'],
+        explanation: '教材五、1条：每层只能放9个普通笼盒，超1个按10倍处罚；地面不得饲养，否则每笼按100倍处罚。'
+      },
+      {
+        id: 'S6',
+        type: 'single',
+        num: 6,
+        score: 2,
+        multiBlank: true,
+        text: '繁殖笼配种比例最多为1雄:【空1】雌；超过规定贴红标签发邮件通知分笼，自通知日起【空2】天内必须前来分笼，不按时分笼的，工作人员有权强制替代分笼并按每笼【空3】元收取分笼费。',
+        options: [
+          { key: 'A', label: '2' },
+          { key: 'B', label: '3' },
+          { key: 'C', label: '4' },
+          { key: 'D', label: '5' },
+          { key: 'E', label: '50' },
+          { key: 'F', label: '100' }
+        ],
+        answer: ['A', 'C', 'F'],
+        explanation: '教材五、1条及六、5条：配种比例最好1雄:1雌，最多1雄:2雌；4天内必须分笼，强制分笼按100元/笼收取。'
+      },
+      {
+        id: 'S7',
+        type: 'single',
+        num: 7,
+        score: 2,
+        multiBlank: true,
+        text: '大小鼠必须自行处死，量多时常用【空1】处死，但幼小的无毛仔鼠不能用该方法，必须用【空2】处死。',
+        options: [
+          { key: 'A', label: 'CO致死' },
+          { key: 'B', label: 'CO₂处死' },
+          { key: 'C', label: '冰箱冷冻致死' },
+          { key: 'D', label: '断头法' },
+          { key: 'E', label: '颈椎脱臼法' }
+        ],
+        answer: ['B', 'D'],
+        explanation: '教材九、3条：量多时可用CO₂处死，特别注意幼小的仔鼠（未长毛）不能用CO₂处死，而必须用断头法处死。'
+      },
+      {
+        id: 'S8',
+        type: 'single',
+        num: 8,
+        score: 2,
+        multiBlank: true,
+        text: '根据《新进种源小鼠管理办法》实施细则，引进种源小鼠须提前【空1】个工作日发PDF材料至 aixhxj@xmu.edu.cn 申请隔离观察笼位，确定笼位数后保留【空2】个工作日，逾期作废需重新申请。',
+        options: [
+          { key: 'A', label: '3' },
+          { key: 'B', label: '5' },
+          { key: 'C', label: '10' },
+          { key: 'D', label: '15' },
+          { key: 'E', label: '30' }
+        ],
+        answer: ['B', 'D'],
+        explanation: '教材十、1条：提前5个工作日发送申请，确定隔离观察笼位数后保留15个工作日，并至少提前24小时电话通知陈小燕技术员。'
+      },
+      {
+        id: 'S9',
+        type: 'single',
+        num: 9,
+        score: 1,
+        multiBlank: false,
+        text: '实验人员已在屏障内区，当遇到门锁已坏、门禁失灵等打不开门时，应直接拨打内线电话（ ）或门卫值班电话（1000或9000）寻求帮助。',
+        options: [
+          { key: 'A', label: '1101' },
+          { key: 'B', label: '1102' },
+          { key: 'C', label: '1103' },
+          { key: 'D', label: '1104' }
+        ],
+        answer: 'B',
+        explanation: '教材二、10条：打内线电话1102或门卫值班电话1000/9000联系管理人员。'
+      },
+      {
+        id: 'S10',
+        type: 'single',
+        num: 10,
+        score: 1,
+        multiBlank: false,
+        text: '屏障环境E区为ABSL-2生物安全实验室，网上申请动物实验方案时，除上传厦门大学实验动物伦理审查号外，还需上传福建省卫生健康委员会颁发的（ ）。',
+        options: [
+          { key: 'A', label: '实验动物生产许可证号' },
+          { key: 'B', label: '实验动物使用许可证号' },
+          { key: 'C', label: '病原微生物实验室备案号' },
+          { key: 'D', label: '危险化学品使用许可号' }
+        ],
+        answer: 'C',
+        explanation: '教材一、6条：E区ABSL-2申请需上传伦理审查号和福建省卫健委颁发的病原微生物实验室备案号。'
+      },
+      {
+        id: 'S11',
+        type: 'single',
+        num: 11,
+        score: 1,
+        multiBlank: false,
+        text: '关于K2区辐照实验室的管理要求，下列说法正确的是（ ）。',
+        options: [
+          { key: 'A', label: '培训通过后3个月内未实验才取消权限' },
+          { key: 'B', label: '培训通过后1个月内没有进行实验则取消所有权限并重新培训' },
+          { key: 'C', label: '同一时间段最多允许4人进入' },
+          { key: 'D', label: '进入无需获得屏障环境门禁权限' }
+        ],
+        answer: 'B',
+        explanation: '教材二、11条：需先获得屏障门禁权限和辐照仪设备培训合格，通过后1个月内未进行实验取消所有权限并重新培训，同一时间段原则上最多许2人进入。'
+      },
+      {
+        id: 'S12',
+        type: 'single',
+        num: 12,
+        score: 1,
+        multiBlank: false,
+        text: '根据《外出笼盒借用须知》，IVC外借笼盒、小号转运盒允许装载的成年小鼠数量上限分别为（ ）。',
+        options: [
+          { key: 'A', label: '≤3只、≤5只' },
+          { key: 'B', label: '≤5只、≤6只' },
+          { key: 'C', label: '≤6只、≤8只' },
+          { key: 'D', label: '≤5只、≤10只' }
+        ],
+        answer: 'B',
+        explanation: '教材补充材料第三条：IVC外借笼盒≤5只成年小鼠；小号转运盒≤6只成年小鼠；大号转运盒≤2只大鼠(>150g)或≤3只大鼠(<150g)。'
+      },
+
+      // ==================== 三、不定项选择题 (12题，每题2分，共24分) ====================
+      {
+        id: 'M1',
+        type: 'multi',
+        num: 1,
+        score: 2,
+        text: '下列屏障环境区域中，饲养间走廊实施单一通行、进入饲养间后任何情况下都不允许返回洁净走廊的有（ ）。',
+        options: [
+          { key: 'A', label: 'A大区、A小区' },
+          { key: 'B', label: 'B区、C大区、C小区' },
+          { key: 'C', label: 'K1区、K2区' },
+          { key: 'D', label: 'K3区、K6区、K8区' },
+          { key: 'E', label: 'F区' }
+        ],
+        answer: ['A', 'B', 'C', 'D'],
+        explanation: '教材四、15-16条：A大、A小、B、K3、K6、K8、C大、C小、K2、K1、部分E区实施单一通行；F区和K2三联排房间、G观察室允许返回走廊。'
+      },
+      {
+        id: 'M2',
+        type: 'multi',
+        num: 2,
+        score: 2,
+        text: '下列关于小鼠跨区转运集中消毒时间的说法，正确的有（ ）。',
+        options: [
+          { key: 'A', label: '一期繁殖区往二期繁殖区和实验区转运集中消毒为每周二、四下午2点，周五上午10点' },
+          { key: 'B', label: '二期繁殖区往一期A、B繁殖区转运集中消毒为每周二、四下午2点，周五上午10点' },
+          { key: 'C', label: '二期繁殖区往二期实验区转运集中消毒为每周二、四下午2点，周五上午10点' },
+          { key: 'D', label: '一、二期二楼连廊开放时间为每周二、四 8:30~17:00，周五上午 8:30~12:00' }
+        ],
+        answer: ['A', 'B', 'C', 'D'],
+        explanation: '教材十一、7条及转运路线注意事项：以上时间规定均完全正确。'
+      },
+      {
+        id: 'M3',
+        type: 'multi',
+        num: 3,
+        score: 2,
+        text: '当在屏障区发现饲养室、洁净走廊、污物走廊或缓冲室风机不送风或停电时，正确的应对措施是（ ）。',
+        options: [
+          { key: 'A', label: '原地等待' },
+          { key: 'B', label: '马上与工作人员电话联系' },
+          { key: 'C', label: '决不能开门离开饲养室等区域' },
+          { key: 'D', label: '迅速推开门跑到外区走廊' }
+        ],
+        answer: ['A', 'B', 'C'],
+        explanation: '教材八、2条：应原地等待并马上电话联系工作人员，决不能开门离开。'
+      },
+      {
+        id: 'M4',
+        type: 'multi',
+        num: 4,
+        score: 2,
+        text: '给屏障区动物饮水瓶加注饮用水时，以下操作规范正确的有（ ）。',
+        options: [
+          { key: 'A', label: '繁殖区、实验区小鼠均喂pH 2.5~3.0的酸水（实验区不喂须在申请材料注明）' },
+          { key: 'B', label: '灭菌前必须灌满整瓶' },
+          { key: 'C', label: '用力拧紧或旋紧瓶塞瓶盖以防漏水' },
+          { key: 'D', label: '水瓶放好后检查是否冒泡，出现冒泡必须更换' }
+        ],
+        answer: ['A', 'B', 'C', 'D'],
+        explanation: '教材五、4条全部四项要点。'
+      },
+      {
+        id: 'M5',
+        type: 'multi',
+        num: 5,
+        score: 2,
+        text: '以下行为属于严重违规或禁止行为的有（ ）。',
+        options: [
+          { key: 'A', label: '发现小鼠逃逸未抓捕到且未告知工作人员' },
+          { key: 'B', label: '私自携带未消毒物品进入屏障环境' },
+          { key: 'C', label: '用过的注射器和刀片扔进脏笼或普通垃圾桶' },
+          { key: 'D', label: '忘带门禁卡借用他人门禁卡或尾随进入' },
+          { key: 'E', label: '换笼后将脏笼留在饲养间或污物走廊给工作人员处理' }
+        ],
+        answer: ['A', 'B', 'C', 'D', 'E'],
+        explanation: '教材二、8条，三、1条，五、5条，九、1-2条均明令禁止上述行为。'
+      },
+      {
+        id: 'M6',
+        type: 'multi',
+        num: 6,
+        score: 2,
+        text: '实验动物中心负责代购的已签约国内实验动物供应商包括（ ）。',
+        options: [
+          { key: 'A', label: '维通利华公司（大小鼠）' },
+          { key: 'B', label: '集萃药康生物科技有限公司（小鼠）' },
+          { key: 'C', label: '上海斯莱克公司、上海灵畅公司、上海吉辉公司（大小鼠）' },
+          { key: 'D', label: '杭州富阳红凤养兔场（兔和豚鼠）' }
+        ],
+        answer: ['A', 'B', 'C', 'D'],
+        explanation: '教材十、2条②明确列出了上述6家签约单位及其分支机构。'
+      },
+      {
+        id: 'M7',
+        type: 'multi',
+        num: 7,
+        score: 2,
+        text: '同一人同一天需要进入多个不同洁净度区域时，必须遵循“由高到低”原则，以下进出顺序正确的有（ ）。',
+        options: [
+          { key: 'A', label: 'A小/K6（IVC）→ A大/K8（普通笼）→ C区 → K1区 → F区' },
+          { key: 'B', label: 'K3区 → K2区 → G观察室 → E区 → G大动物区' },
+          { key: 'C', label: 'C区 → K6区 → F区 → E区' },
+          { key: 'D', label: 'B区 → K1区 → F区 → E区' }
+        ],
+        answer: ['A', 'B', 'D'],
+        explanation: '教材一、2条：洁净度 I级(A大/A小/B/K3/K6/K8，其中先IVC后普通笼) > II级(C大/C小) > III级(K1/K2) > IV级(F/G2/G3) > VI级(E区) > VII级(G大动物区)。C选项从II级(C区)逆向进了I级(K6区)，错误。'
+      },
+      {
+        id: 'M8',
+        type: 'multi',
+        num: 8,
+        score: 2,
+        text: '屏障环境饲养间内添加饲料时，以下说法正确的有（ ）。',
+        options: [
+          { key: 'A', label: '普通无盖笼最适合添加量为3~4天内吃完' },
+          { key: 'B', label: 'IVC饲养笼可添加到一周（7天）的饲料用量' },
+          { key: 'C', label: '不可添加过多饲料造成浪费或发霉' },
+          { key: 'D', label: '所有剩余饲料都要把袋口封好或用有盖笼盖好' }
+        ],
+        answer: ['A', 'B', 'C', 'D'],
+        explanation: '教材五、3条全部规范。'
+      },
+      {
+        id: 'M9',
+        type: 'multi',
+        num: 9,
+        score: 2,
+        text: '屏障环境动物实验室酒精灯倾倒引起火灾时，正确的灭火方法是（ ）。',
+        options: [
+          { key: 'A', label: '第一时间用灭火毯盖上灭火' },
+          { key: 'B', label: '用水灭火' },
+          { key: 'C', label: '灭火毯不行时再用CO₂灭火器灭火' },
+          { key: 'D', label: '用干粉灭火器灭火' }
+        ],
+        answer: ['A', 'C'],
+        explanation: '教材五、20条：第一时间用灭火毯盖上灭火，还不行再用CO₂灭火器，千万不能用水和干粉灭火器！'
+      },
+      {
+        id: 'M10',
+        type: 'multi',
+        num: 10,
+        score: 2,
+        text: '需要送到屏障区内待消毒灭菌物品的外包装标签纸上，必须写明的信息有（ ）。',
+        options: [
+          { key: 'A', label: '使用者姓名' },
+          { key: 'B', label: '区域房间号' },
+          { key: 'C', label: '送达日期' },
+          { key: 'D', label: '课题组财务账号' }
+        ],
+        answer: ['A', 'B', 'C'],
+        explanation: '教材六、1条：必须写上使用者姓名、区域房间号、送达日期并放到指定位置。'
+      },
+      {
+        id: 'M11',
+        type: 'multi',
+        num: 11,
+        score: 2,
+        text: '实验动物中心规范的鼠笼挂牌标签必须填写的信息包括（ ）。',
+        options: [
+          { key: 'A', label: '课题组' },
+          { key: 'B', label: '使用人' },
+          { key: 'C', label: '电话' },
+          { key: 'D', label: '伦理号（AP）' },
+          { key: 'E', label: '实验开始时间（实验结束时间）' }
+        ],
+        answer: ['A', 'B', 'C', 'D', 'E'],
+        explanation: '教材六、3条：必须填写课题组、使用人、电话、伦理号(AP)、实验开始时间(实验结束时间)。'
+      },
+      {
+        id: 'M12',
+        type: 'multi',
+        num: 12,
+        score: 2,
+        text: '关于实验动物尸体无害化处理流程，以下说法正确的有（ ）。',
+        options: [
+          { key: 'A', label: '常规性尸体需沥干水分、去除杂物后用普通黑色塑料袋密封' },
+          { key: 'B', label: '感染性尸体需高温蒸汽灭菌、去除杂物后用黄色生物危害标识专用塑料袋密封' },
+          { key: 'C', label: '放射性尸体需在放射性屏蔽隔离容器储存衰变至清洁解控水平、去除杂物后用黄色生物危害标识专用塑料袋密封' },
+          { key: 'D', label: '所有尸体打包后送至一期大楼外物业处核查，经放射性检测仪检测合格并电脑登记后方可存放' }
+        ],
+        answer: ['A', 'B', 'C', 'D'],
+        explanation: '教材九、《实验动物尸体无害化处理流程》图所示全部内容均正确。'
+      },
+
+      // ==================== 四、判断题 (36题，每题1分，共36分) ====================
+      { id: 'T1', type: 'tf', num: 1, score: 1, text: '课题组负责人注册《网上办公》账号后，课题组成员可以直接用课题组账号登入系统订购实验动物。', answer: false, explanation: '教材十、2条①：动物订购必须由课题组授权的成员账号进入系统订购，不得直接用课题组账号订购。' },
+      { id: 'T2', type: 'tf', num: 2, score: 1, text: '理论培训闭卷笔试成绩有效期为三个月，逾期未参加或未通过现场培训者需要重新学习。', answer: true, explanation: '教材二、5条②。' },
+      { id: 'T3', type: 'tf', num: 3, score: 1, text: '理论笔试和现场培训考核不合格均有两次补考机会。', answer: false, explanation: '教材二、5条：各环节不合格均只有一次补考机会，单项补考未通过取消再考资格，需参加下期培训。' },
+      { id: 'T4', type: 'tf', num: 4, score: 1, text: '实际使用房间时间与小程序预约时间有差异时，可自行延长时间完成实验，无需联系分管老师或组长。', answer: false, explanation: '教材二、14条：有差异时需提前电话联系该区域分管组长或老师。' },
+      { id: 'T5', type: 'tf', num: 5, score: 1, text: '临时预约现场培训需提前联系组长或分管老师确定，或发邮件至 xmulac@126.com 联系，决不允许事前未沟通好的临时现场培训。', answer: true, explanation: '教材二、6-7条。' },
+      { id: 'T6', type: 'tf', num: 6, score: 1, text: '繁殖区（A大、A小、B、K3、K6、K8及部分C大）允许进行基因型检测采样，也可以进行给药、注射细胞等常规实验操作。', answer: false, explanation: '教材一、3条：繁殖区仅允许基因型检测采样，决不允许其他任何实验操作。' },
+      { id: 'T7', type: 'tf', num: 7, score: 1, text: 'E区、F区、K1、K2、G观察室等区域带进的麻醉药品、精神药品、易制毒试剂、易挥发试剂、危化品等必须单次使用后全部拿走，不得在实验室、冰箱、冰柜中储存。', answer: true, explanation: '教材一、3条。' },
+      { id: 'T8', type: 'tf', num: 8, score: 1, text: '进入繁殖区A大、A小、B、C、K3、K6、K8区的人员必须先洗头洗澡，洗完澡后不得涂抹带有颗粒状的护肤品。', answer: true, explanation: '教材四、8条。' },
+      { id: 'T9', type: 'tf', num: 9, score: 1, text: '留中长发的同学进入屏障环境一更前应将马尾绑好盘成小丸子头，刘海用头箍/皮筋/发夹固定，二更穿戴完毕后在平面镜前确认头发不外露。', answer: true, explanation: '教材四、9、13条。' },
+      { id: 'T10', type: 'tf', num: 10, score: 1, text: '出风淋室或人员入口缓冲间时，可以直接穿着鞋套踩入洁净走廊，再去拿拖鞋穿。', answer: false, explanation: '教材四、14条：应在踩入洁净走廊之前拿出拖鞋放在地上穿好，不能直接踩入洁净走廊。' },
+      { id: 'T11', type: 'tf', num: 11, score: 1, text: '出屏障区到洗刷区脱无菌服和桑拿服时，应脱成正面，拿掉一次性脚套，并将拉链拉回原位。', answer: true, explanation: '教材四、17条。' },
+      { id: 'T12', type: 'tf', num: 12, score: 1, text: '屏障区内如果感到闷热或重感冒流鼻涕，可短暂拉下口罩或拉起袖子透气，重感冒者只要戴双层口罩即可进入屏障区。', answer: false, explanation: '教材五、11条：任何情况下不得脱掉无菌服、口罩、手套；重感冒者不允许进入屏障区。' },
+      { id: 'T13', type: 'tf', num: 13, score: 1, text: '在饲养间内发现手套破口时，应立刻摘除旧手套，洗完手后再戴新手套。', answer: false, explanation: '教材五、11条：发现手套有破口，马上拿一双新手套直接戴上，不可在屏障内脱掉。' },
+      { id: 'T14', type: 'tf', num: 14, score: 1, text: '当有人需进入饲养间、另一人需离开同一饲养间时，饲养间两侧门不能同时打开，以避免失去压差梯度。', answer: true, explanation: '教材五、8条。' },
+      { id: 'T15', type: 'tf', num: 15, score: 1, text: '离开饲养间时应拔掉无用电源插头，关掉日光灯（淡黄色照度灯自动控制关不掉），并随手将每一道门拉紧关好。', answer: true, explanation: '教材五、7条。' },
+      { id: 'T16', type: 'tf', num: 16, score: 1, text: '饲养间内地面禁止坐、躺；操作时必须在操作车或架子上，严禁在地板上操作（E区必须在生物安全柜内操作）。', answer: true, explanation: '教材五、10、16、18条。' },
+      { id: 'T17', type: 'tf', num: 17, score: 1, text: '饲养间内的操作车可以当运输车，直接从污物走廊拉到外区使用。', answer: false, explanation: '教材五、12条：不得当运输车拉到外区，需要转运车应提前申请。' },
+      { id: 'T18', type: 'tf', num: 18, score: 1, text: '看到红色警告分笼标签并完成分笼后，应第一时间将红标签撕掉以免影响美观。', answer: false, explanation: '教材六、5条：分笼后只需在标签上打钩，不能将红标签撕掉；黄色死亡标签看后可撕掉。' },
+      { id: 'T19', type: 'tf', num: 19, score: 1, text: '若2只母鼠同笼均下崽，仔鼠数量合起来超过15只时，应提前分笼。', answer: true, explanation: '教材六、5条b。' },
+      { id: 'T20', type: 'tf', num: 20, score: 1, text: '凡是工作人员在饲养间内抓捕到的逃逸小鼠，会以房间微信群方式通知认领，若一周后无人认领则全部处死。', answer: true, explanation: '教材五、5条。' },
+      { id: 'T21', type: 'tf', num: 21, score: 1, text: 'IVC饲养笼盒内出现雾气或水珠时，属于正常通风加湿现象，无需处理。', answer: false, explanation: '教材五、2条：出现雾气或水珠说明IVC笼盒孔洞没插好或堵塞，通气不畅，严重时会导致小鼠出汗甚至死亡。' },
+      { id: 'T22', type: 'tf', num: 22, score: 1, text: '实验员交接后，鼠笼标签纸上的姓名必须当天改成现任实验员。', answer: true, explanation: '教材六、4条。' },
+      { id: 'T23', type: 'tf', num: 23, score: 1, text: '繁殖区中各课题组暂存或重复使用的物品、器械等必须每月灭菌一次。', answer: true, explanation: '教材三、4条。' },
+      { id: 'T24', type: 'tf', num: 24, score: 1, text: '具备一定消毒经验后，实验人员可自行操作传递窗紫外消毒并将物品拿进屏障实验室。', answer: false, explanation: '教材三、1条：所有物品传递到屏障区内都需要实验动物中心工作人员操作并做好记录，不得私自操作。' },
+      { id: 'T25', type: 'tf', num: 25, score: 1, text: '实验人员将实验仪器设备带进实验动物中心，必须签订由课题组负责人签字的《实验仪器设备临时放置安全承诺书》。', answer: true, explanation: '教材七、3条。' },
+      { id: 'T26', type: 'tf', num: 26, score: 1, text: '判断屏障房间风机是否送风的方法是：用手靠近房间墙角处的排风口，感觉是否有微微的风。', answer: true, explanation: '教材八、3条。' },
+      { id: 'T27', type: 'tf', num: 27, score: 1, text: '普通环境没有压差要求，但G大动物区通常采用微负压排气以减少臭气逸出。', answer: true, explanation: '教材八、5条。' },
+      { id: 'T28', type: 'tf', num: 28, score: 1, text: '普通环境G大动物区外购的兔、豚鼠运回实验室后，通常需要经过7天的适应性观察和检疫。', answer: true, explanation: '教材五、22条(一)2。' },
+      { id: 'T29', type: 'tf', num: 29, score: 1, text: '豚鼠自身不能合成维生素C，需在饲料中添加维生素C（每日约1mg/100g体重）；实验兔具有吞食软粪行为，每天由饲养员定时定量喂2次，其他人不得投喂。', answer: true, explanation: '教材五、22条(一)3-4。' },
+      { id: 'T30', type: 'tf', num: 30, score: 1, text: '正确抓取实验兔的方法是直接提拉兔子的双耳将其提离地面。', answer: false, explanation: '教材五、22条(一)5：正确抓取实验兔的方法是右手抓住兔颈部皮肤，左手托起兔的臀部。' },
+      { id: 'T31', type: 'tf', num: 31, score: 1, text: '小型猪每天定时定量饲喂3次，不得饲喂发霉变质饲料和脏水，夏季天气炎热时可用凉水给猪洗澡降温。', answer: false, explanation: '教材五、22条(二)2：不得用凉水给猪洗澡。' },
+      { id: 'T32', type: 'tf', num: 32, score: 1, text: '新引进实验猴的检疫和过渡适应期一般为1.5个月，任何涉及抓伤咬伤的猴应处以30天的隔离观察。', answer: true, explanation: '教材五、22条(四)3。' },
+      { id: 'T33', type: 'tf', num: 33, score: 1, text: '国内动物代购每周统一订购一次，周二上午11:00为外购动物截止时间，周三上午11:00为中心自繁小鼠订购截止时间。', answer: true, explanation: '教材十、2条①。' },
+      { id: 'T34', type: 'tf', num: 34, score: 1, text: '繁殖区之间转运时，A小、K6的IVC笼允许转到A大、K8的普通笼，普通笼也可以经消毒后转到IVC笼。', answer: false, explanation: '教材十一、2条①：IVC笼允许转普通笼，但普通笼不得转到IVC笼。' },
+      { id: 'T35', type: 'tf', num: 35, score: 1, text: '实验区之间动物不得相互转运；实验动物中心概不接收课题组实验室饲养过的活体动物。', answer: true, explanation: '教材十一、4、9条。' },
+      { id: 'T36', type: 'tf', num: 36, score: 1, text: '根据《外出笼盒借用须知》，单次逾期超过7日暂停借用权限，单次逾期超过15日暂停门禁使用权限，累计发生3次逾期或3次未按规定清洗将列入黑名单并停用借用权限。', answer: true, explanation: '教材补充材料第六条。' }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. 全局状态管理与本地持久化 (localStorage)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'xmu_lac_quiz_state_v1';
+
+    let state = {
+      mode: 'practice',      // 'practice' | 'exam' | 'memorize' | 'wrong'
+      filter: 'all',         // 'all' | 'fill' | 'single' | 'multi' | 'tf'
+      // 顺序刷题作答与核对状态
+      practiceAnswers: {},   // { [qId]: any }
+      practiceChecked: {},   // { [qId]: boolean }
+      // 模拟考作答与状态
+      examAnswers: {},
+      examSubmitted: false,
+      examSecondsLeft: 40 * 60,
+      // 错题本 ID 集合与重做状态
+      wrongIds: [],
+      wrongAnswers: {},
+      wrongChecked: {}
+    };
+
+    let examTimerInterval = null;
+    let modalConfirmCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.practiceAnswers = parsed.practiceAnswers || {};
+          state.practiceChecked = parsed.practiceChecked || {};
+          state.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
+        }
+      } catch (e) {
+        console.warn('读取本地存储失败:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practiceAnswers: state.practiceAnswers,
+          practiceChecked: state.practiceChecked,
+          wrongIds: state.wrongIds
+        }));
+      } catch (e) {
+        console.warn('保存本地存储失败:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. 智能判分核心函数
+     * =========================================================================
+     */
+    function normalizeText(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/：/g, ':')
+        .replace(/～/g, '~')
+        .replace(/—/g, '-')
+        .replace(/－/g, '-')
+        .replace(/《|》|“|”|"|'|。|，|,/g, '');
+    }
+
+    // 检查单个填空是否匹配
+    function isFillBlankCorrect(userVal, blankObj) {
+      const normUser = normalizeText(userVal || '');
+      if (!normUser) return false;
+      return blankObj.accepts.some(acc => normalizeText(acc) === normUser);
+    }
+
+    // 评估任意一道题的作答结果：{ answered, isCorrect, earnedScore, blankResults? }
+    function evaluateQuestion(q, ans) {
+      if (q.type === 'fill') {
+        const arr = Array.isArray(ans) ? ans : [];
+        const answered = arr.some(v => (v || '').trim() !== '');
+        const blankResults = q.blanks.map((b, idx) => isFillBlankCorrect(arr[idx], b));
+        const correctCount = blankResults.filter(Boolean).length;
+        return {
+          answered,
+          isCorrect: correctCount === q.blanks.length,
+          earnedScore: correctCount, // 每空1分
+          blankResults
+        };
+      }
+
+      if (q.type === 'single') {
+        if (q.multiBlank) {
+          const arr = Array.isArray(ans) ? ans : [];
+          const answered = arr.some(v => v && v !== '');
+          let blankResults = [];
+          if (q.unorderedBlanks) {
+            // 如 S1：支持 B 和 C 顺序互换，但不能重复选同一个
+            const expectedSet = new Set(q.answer);
+            const used = new Set();
+            blankResults = q.answer.map((_, idx) => {
+              const val = arr[idx];
+              if (val && expectedSet.has(val) && !used.has(val)) {
+                used.add(val);
+                return true;
+              }
+              return false;
+            });
+          } else {
+            blankResults = q.answer.map((expected, idx) => arr[idx] === expected);
+          }
+          const correctCount = blankResults.filter(Boolean).length;
+          const allCorrect = correctCount === q.answer.length;
+          // 计分：2空题每空1分；3空题全对2分，对2空1分，其余0分
+          let earned = 0;
+          if (allCorrect) earned = q.score;
+          else if (q.answer.length === 2 && correctCount === 1) earned = 1;
+          else if (q.answer.length === 3 && correctCount === 2) earned = 1;
+
+          return { answered, isCorrect: allCorrect, earnedScore: earned, blankResults };
+        } else {
+          const answered = ans !== undefined && ans !== null && ans !== '';
+          const isCorrect = ans === q.answer;
+          return { answered, isCorrect, earnedScore: isCorrect ? q.score : 0 };
+        }
+      }
+
+      if (q.type === 'multi') {
+        const arr = Array.isArray(ans) ? [...ans].sort() : [];
+        const answered = arr.length > 0;
+        const expected = [...q.answer].sort();
+        const isCorrect = arr.length === expected.length && arr.every((v, i) => v === expected[i]);
+        return { answered, isCorrect, earnedScore: isCorrect ? q.score : 0 };
+      }
+
+      if (q.type === 'tf') {
+        const answered = typeof ans === 'boolean';
+        const isCorrect = ans === q.answer;
+        return { answered, isCorrect, earnedScore: isCorrect ? q.score : 0 };
+      }
+
+      return { answered: false, isCorrect: false, earnedScore: 0 };
+    }
+
+    function addWrongId(qId) {
+      if (!state.wrongIds.includes(qId)) {
+        state.wrongIds.push(qId);
+        saveState();
+        updateWrongBadge();
+      }
+    }
+
+    function removeWrongId(qId) {
+      state.wrongIds = state.wrongIds.filter(id => id !== qId);
+      delete state.wrongAnswers[qId];
+      delete state.wrongChecked[qId];
+      saveState();
+      updateWrongBadge();
+      if (state.mode === 'wrong') {
+        renderAll();
+      }
+      showToast('已移出错题本');
+    }
+
+    /**
+     * =========================================================================
+     * 4. 模式切换与辅助工具
+     * =========================================================================
+     */
+    function getCurrentAnswersMap() {
+      if (state.mode === 'exam') return state.examAnswers;
+      if (state.mode === 'wrong') return state.wrongAnswers;
+      return state.practiceAnswers;
+    }
+
+    function getCurrentCheckedMap() {
+      if (state.mode === 'wrong') return state.wrongChecked;
+      return state.practiceChecked;
+    }
+
+    function getVisibleQuestions() {
+      if (state.mode === 'wrong') {
+        return QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+      }
+      if (state.mode === 'exam') {
+        return QUESTIONS;
+      }
+      if (state.filter === 'all') return QUESTIONS;
+      return QUESTIONS.filter(q => q.type === state.filter);
+    }
+
+    function switchMode(newMode) {
+      state.mode = newMode;
+      // 模拟考计时器控制
+      if (newMode === 'exam') {
+        if (!state.examSubmitted && !examTimerInterval) {
+          startExamTimer();
+        }
+      } else {
+        stopExamTimer();
+      }
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      updateTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        if (state.examSubmitted) {
+          stopExamTimer();
+          return;
+        }
+        state.examSecondsLeft--;
+        updateTimerDisplay();
+        if (state.examSecondsLeft <= 0) {
+          stopExamTimer();
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, state.examSecondsLeft) / 60);
+      const s = Math.max(0, state.examSecondsLeft) % 60;
+      const el = document.getElementById('exam-timer-text');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const box = document.getElementById('exam-timer-box');
+      if (state.examSecondsLeft <= 300) {
+        box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700');
+        box.classList.remove('bg-ocean-50', 'border-ocean-200', 'text-ocean-800');
+      } else {
+        box.classList.remove('bg-rose-50', 'border-rose-300', 'text-rose-700');
+        box.classList.add('bg-ocean-50', 'border-ocean-200', 'text-ocean-800');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-inner').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function openModal(title, message, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      modalConfirmCallback = onConfirm;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      if (typeof modalConfirmCallback === 'function') {
+        modalConfirmCallback();
+      }
+      closeModal();
+    });
+
+    /**
+     * =========================================================================
+     * 5. 渲染 UI（导航、统计、题目卡片、答题卡）
+     * =========================================================================
+     */
+    function updateWrongBadge() {
+      document.getElementById('wrong-count-badge').textContent = state.wrongIds.length;
+    }
+
+    function renderHeaderAndToolbar() {
+      // 模式按钮高亮
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        if (active) {
+          btn.className = 'mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-ocean-800 text-white shadow-sm flex items-center gap-1.5';
+        } else {
+          btn.className = 'mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-ocean-800 hover:bg-white/70 flex items-center gap-1.5';
+        }
+      });
+
+      // 筛选按钮高亮
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        if (active) {
+          btn.className = 'filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-skyaccent-500 text-white shadow-xs';
+        } else {
+          btn.className = 'filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      const titleEl = document.getElementById('mode-title');
+      const descEl = document.getElementById('mode-desc');
+      const filterGroup = document.getElementById('type-filter-group');
+      const wrongActions = document.getElementById('wrong-book-actions');
+      const timerBox = document.getElementById('exam-timer-box');
+      const submitBtn = document.getElementById('btn-submit-exam');
+      const resetBtn = document.getElementById('btn-reset-current');
+      const reportCard = document.getElementById('exam-report-card');
+      const accWrap = document.getElementById('stat-accuracy-wrap');
+
+      filterGroup.classList.add('hidden');
+      wrongActions.classList.add('hidden');
+      timerBox.classList.add('hidden');
+      timerBox.classList.remove('flex');
+      submitBtn.classList.add('hidden');
+      reportCard.classList.add('hidden');
+      resetBtn.classList.remove('hidden');
+      accWrap.classList.remove('hidden');
+
+      if (state.mode === 'practice') {
+        titleEl.textContent = '顺序刷题（即时判分）';
+        descEl.textContent = '按题型自由筛选，每题作答后可立即核对标准答案与《基础知识 R2_12-08》解析，错题自动收入错题本。';
+        filterGroup.classList.remove('hidden');
+      } else if (state.mode === 'exam') {
+        titleEl.textContent = '全真模拟考试（40分钟 / 100分制）';
+        descEl.textContent = '还原第99期试卷结构：填空20分 + 单选20分 + 不定项24分 + 判断36分。交卷后统一评分并展开全部解析。';
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        if (!state.examSubmitted) {
+          submitBtn.classList.remove('hidden');
+          accWrap.classList.add('hidden');
+        } else {
+          reportCard.classList.remove('hidden');
+        }
+      } else if (state.mode === 'memorize') {
+        titleEl.textContent = '背题模式（考前速记）';
+        descEl.textContent = '直接高亮标准答案并展开全部法规与教材解析，适合考前快速过一遍重点。';
+        filterGroup.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+        accWrap.classList.add('hidden');
+      } else if (state.mode === 'wrong') {
+        titleEl.textContent = `错题本（共 ${state.wrongIds.length} 题）`;
+        descEl.textContent = '集中攻克薄弱知识点，支持重新作答核对，掌握后可一键移出错题本。';
+        wrongActions.classList.remove('hidden');
+      }
+
+      updateStatsBar();
+      updateWrongBadge();
+    }
+
+    function updateStatsBar() {
+      const visible = getVisibleQuestions();
+      const answersMap = getCurrentAnswersMap();
+      const checkedMap = getCurrentCheckedMap();
+
+      let answeredCount = 0;
+      let checkedCount = 0;
+      let correctCount = 0;
+
+      visible.forEach(q => {
+        const res = evaluateQuestion(q, answersMap[q.id]);
+        if (res.answered) answeredCount++;
+        const isGraded = (state.mode === 'exam' && state.examSubmitted) || (state.mode !== 'exam' && state.mode !== 'memorize' && checkedMap[q.id]);
+        if (isGraded) {
+          checkedCount++;
+          if (res.isCorrect) correctCount++;
+        }
+      });
+
+      document.getElementById('stat-answered').textContent = state.mode === 'memorize'
+        ? `共 ${visible.length} 题`
+        : `${answeredCount}/${visible.length}`;
+
+      const accEl = document.getElementById('stat-accuracy');
+      if (checkedCount === 0) {
+        accEl.textContent = '--';
+        accEl.className = 'font-bold text-slate-400';
+      } else {
+        const pct = Math.round((correctCount / checkedCount) * 100);
+        accEl.textContent = `${pct}% (${correctCount}/${checkedCount})`;
+        accEl.className = pct >= 80 ? 'font-bold text-emerald-600' : (pct >= 60 ? 'font-bold text-amber-600' : 'font-bold text-rose-600');
+      }
+    }
+
+    const TYPE_META = {
+      fill: { name: '一、填空题', badge: '填空题', badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+      single: { name: '二、单选题', badge: '单选题', badgeClass: 'bg-sky-50 text-sky-700 border-sky-200' },
+      multi: { name: '三、不定项选择题', badge: '不定项', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' },
+      tf: { name: '四、判断题', badge: '判断题', badgeClass: 'bg-teal-50 text-teal-700 border-teal-200' }
+    };
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const emptyState = document.getElementById('empty-state');
+      const visible = getVisibleQuestions();
+
+      if (visible.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const answersMap = getCurrentAnswersMap();
+      const checkedMap = getCurrentCheckedMap();
+
+      let html = '';
+      let lastType = null;
+
+      visible.forEach(q => {
+        // 题型分组大标题
+        if (q.type !== lastType) {
+          lastType = q.type;
+          const meta = TYPE_META[q.type];
+          html += `
+            <div class="pt-2 pb-1 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-ocean-800 inline-block"></span>
+              <h3 class="text-base font-bold text-slate-800">${meta.name}</h3>
+            </div>
+          `;
+        }
+
+        const userAns = answersMap[q.id];
+        const isMemorize = state.mode === 'memorize';
+        const isGraded = isMemorize || (state.mode === 'exam' ? state.examSubmitted : !!checkedMap[q.id]);
+        const evalRes = evaluateQuestion(q, userAns);
+
+        // 卡片边框状态
+        let cardBorder = 'border-slate-200/80';
+        if (!isMemorize && isGraded) {
+          cardBorder = evalRes.isCorrect ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-rose-300 ring-1 ring-rose-100';
+        }
+
+        html += `
+          <article id="q-card-${q.id}" class="bg-white rounded-2xl border ${cardBorder} shadow-sm p-5 transition-all">
+            <!-- 题头 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${TYPE_META[q.type].badgeClass}">
+                  ${TYPE_META[q.type].badge} ${q.num}
+                </span>
+                ${q.title ? `<span class="text-xs font-semibold text-slate-500">${q.title}</span>` : ''}
+                <span class="text-xs text-slate-400">(${q.score}分${q.type === 'fill' ? ` / ${q.blanks.length}空` : ''})</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${!isMemorize && isGraded ? (
+                  evalRes.isCorrect
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ 回答正确 (+${evalRes.earnedScore}分)</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">✗ 回答有误 (得${evalRes.earnedScore}分)</span>`
+                ) : ''}
+                ${state.mode === 'wrong' ? `
+                  <button onclick="removeWrongId('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-all">
+                    已掌握 · 移出
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- 题干与作答区 -->
+            ${renderQuestionBody(q, userAns, isMemorize, isGraded, evalRes)}
+
+            <!-- 操作按钮（顺序刷题 / 错题本） -->
+            ${(!isMemorize && state.mode !== 'exam') ? `
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <button onclick="checkSingleQuestion('${q.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${isGraded ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-ocean-800 text-white hover:bg-ocean-900 shadow-xs'}">
+                  ${isGraded ? '重新核对答案' : '核对答案'}
+                </button>
+              </div>
+            ` : ''}
+
+            <!-- 标准答案与解析区 -->
+            ${isGraded ? renderExplanationBox(q, isMemorize) : ''}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderQuestionBody(q, userAns, isMemorize, isGraded, evalRes) {
+      const disabled = isMemorize || (state.mode === 'exam' && state.examSubmitted);
+
+      // 1. 填空题
+      if (q.type === 'fill') {
+        const arr = Array.isArray(userAns) ? userAns : [];
+        let renderedText = q.text;
+        q.blanks.forEach((b, idx) => {
+          const val = isMemorize ? b.display : (arr[idx] || '');
+          let inputClass = 'blank-input';
+          if (isMemorize) {
+            inputClass += ' correct';
+          } else if (isGraded) {
+            inputClass += evalRes.blankResults[idx] ? ' correct' : ' wrong';
+          }
+          const placeholder = `空${idx + 1}`;
+          const inputHtml = `<input type="text" class="${inputClass}" value="${escapeHtml(val)}" placeholder="${placeholder}" ${disabled ? 'disabled' : ''} oninput="handleFillInput('${q.id}', ${idx}, this.value)" />`;
+          renderedText = renderedText.replace(`【空${idx + 1}】`, inputHtml);
+        });
+        return `<div class="text-sm sm:text-[15px] text-slate-800 leading-8">${renderedText}</div>`;
+      }
+
+      // 2. 多空单选题
+      if (q.type === 'single' && q.multiBlank) {
+        const arr = Array.isArray(userAns) ? userAns : [];
+        let renderedText = q.text;
+        q.answer.forEach((expectedKey, idx) => {
+          const val = isMemorize ? expectedKey : (arr[idx] || '');
+          let selClass = 'inline-select';
+          if (isMemorize) selClass += ' correct';
+          else if (isGraded) selClass += evalRes.blankResults[idx] ? ' correct' : ' wrong';
+
+          const optsHtml = `<option value="">选择空${idx + 1}</option>` + q.options.map(opt =>
+            `<option value="${opt.key}" ${val === opt.key ? 'selected' : ''}>${opt.key}. ${opt.label}</option>`
+          ).join('');
+          const selectHtml = `<select class="${selClass}" ${disabled ? 'disabled' : ''} onchange="handleMultiBlankSelect('${q.id}', ${idx}, this.value)">${optsHtml}</select>`;
+          renderedText = renderedText.replace(`【空${idx + 1}】`, selectHtml);
+        });
+
+        const optionPills = q.options.map(opt =>
+          `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700"><strong class="text-ocean-800 mr-1">${opt.key}.</strong>${opt.label}</span>`
+        ).join('');
+
+        return `
+          <div class="text-sm sm:text-[15px] text-slate-800 leading-8 mb-3">${renderedText}</div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">${optionPills}</div>
+        `;
+      }
+
+      // 3. 普通单选题
+      if (q.type === 'single' && !q.multiBlank) {
+        const optsHtml = q.options.map(opt => {
+          const isSelected = userAns === opt.key;
+          const isCorrectOpt = q.answer === opt.key;
+          let cls = 'border-slate-200 hover:border-skyaccent-400 hover:bg-skyaccent-50/40 text-slate-700';
+
+          if (isMemorize) {
+            cls = isCorrectOpt ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold' : 'border-slate-100 bg-slate-50/50 text-slate-400';
+          } else if (isGraded) {
+            if (isCorrectOpt) cls = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold';
+            else if (isSelected && !isCorrectOpt) cls = 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+            else cls = 'border-slate-100 text-slate-500';
+          } else if (isSelected) {
+            cls = 'border-ocean-600 bg-ocean-50 text-ocean-900 font-semibold ring-1 ring-ocean-200';
+          }
+
+          return `
+            <button type="button" ${disabled ? 'disabled' : ''} onclick="handleSingleSelect('${q.id}', '${opt.key}')"
+              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all flex items-start gap-2.5 ${cls}">
+              <span class="w-5 h-5 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${isSelected || (isMemorize && isCorrectOpt) ? 'bg-ocean-800 text-white border-ocean-800' : 'border-slate-300 text-slate-500'}">${opt.key}</span>
+              <span class="leading-relaxed">${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <p class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed mb-3.5">${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+        `;
+      }
+
+      // 4. 不定项选择题
+      if (q.type === 'multi') {
+        const selectedArr = Array.isArray(userAns) ? userAns : [];
+        const optsHtml = q.options.map(opt => {
+          const isSelected = selectedArr.includes(opt.key);
+          const isCorrectOpt = q.answer.includes(opt.key);
+          let cls = 'border-slate-200 hover:border-skyaccent-400 hover:bg-skyaccent-50/40 text-slate-700';
+
+          if (isMemorize) {
+            cls = isCorrectOpt ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold' : 'border-slate-100 bg-slate-50/50 text-slate-400';
+          } else if (isGraded) {
+            if (isCorrectOpt) cls = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold';
+            else if (isSelected && !isCorrectOpt) cls = 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+            else cls = 'border-slate-100 text-slate-500';
+          } else if (isSelected) {
+            cls = 'border-ocean-600 bg-ocean-50 text-ocean-900 font-semibold ring-1 ring-ocean-200';
+          }
+
+          return `
+            <button type="button" ${disabled ? 'disabled' : ''} onclick="handleMultiToggle('${q.id}', '${opt.key}')"
+              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all flex items-start gap-2.5 ${cls}">
+              <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${isSelected || (isMemorize && isCorrectOpt) ? 'bg-ocean-800 text-white border-ocean-800' : 'border-slate-300 text-slate-500'}">${opt.key}</span>
+              <span class="leading-relaxed">${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <p class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed mb-3.5">${q.text} <span class="text-xs font-normal text-amber-600">（不定项，至少选一项）</span></p>
+          <div class="space-y-2">${optsHtml}</div>
+        `;
+      }
+
+      // 5. 判断题
+      if (q.type === 'tf') {
+        const tfOpts = [
+          { val: true, label: '正确 (√)' },
+          { val: false, label: '错误 (×)' }
+        ];
+        const btnsHtml = tfOpts.map(opt => {
+          const isSelected = userAns === opt.val;
+          const isCorrectOpt = q.answer === opt.val;
+          let cls = 'border-slate-200 hover:border-skyaccent-400 hover:bg-skyaccent-50/40 text-slate-700';
+
+          if (isMemorize) {
+            cls = isCorrectOpt ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-bold' : 'border-slate-100 bg-slate-50/50 text-slate-400';
+          } else if (isGraded) {
+            if (isCorrectOpt) cls = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-bold';
+            else if (isSelected && !isCorrectOpt) cls = 'border-rose-400 bg-rose-50 text-rose-900 font-bold';
+            else cls = 'border-slate-100 text-slate-500';
+          } else if (isSelected) {
+            cls = 'border-ocean-600 bg-ocean-50 text-ocean-900 font-bold ring-1 ring-ocean-200';
+          }
+
+          return `
+            <button type="button" ${disabled ? 'disabled' : ''} onclick="handleTFSelect('${q.id}', ${opt.val})"
+              class="flex-1 py-2.5 px-4 rounded-xl border text-sm transition-all text-center ${cls}">
+              ${opt.label}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <p class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed mb-3.5">${q.text}</p>
+          <div class="flex gap-3 max-w-sm">${btnsHtml}</div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderExplanationBox(q, isMemorize) {
+      let ansText = '';
+      if (q.type === 'fill') {
+        ansText = q.blanks.map((b, i) => `空${i + 1}：${b.display}`).join('　|　');
+      } else if (q.type === 'single' && q.multiBlank) {
+        ansText = q.answer.map((k, i) => {
+          const opt = q.options.find(o => o.key === k);
+          return `空${i + 1}：${k} (${opt ? opt.label : ''})`;
+        }).join('　|　');
+        if (q.unorderedBlanks) ansText += '（顺序可互换）';
+      } else if (q.type === 'single') {
+        ansText = q.answer;
+      } else if (q.type === 'multi') {
+        ansText = q.answer.join('');
+      } else if (q.type === 'tf') {
+        ansText = q.answer ? '正确 (√)' : '错误 (×)';
+      }
+
+      return `
+        <div class="mt-4 p-3.5 rounded-xl bg-skyaccent-50/70 border border-skyaccent-100 text-xs sm:text-sm space-y-1.5">
+          <div class="font-bold text-ocean-800">
+            标准答案：<span class="text-emerald-700">${ansText}</span>
+          </div>
+          <div class="text-slate-600 leading-relaxed">
+            <span class="font-semibold text-slate-700">依据解析：</span>${q.explanation}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnswerSheet() {
+      const visible = getVisibleQuestions();
+      const answersMap = getCurrentAnswersMap();
+      const checkedMap = getCurrentCheckedMap();
+
+      const groups = [
+        { type: 'fill', label: '一、填空题' },
+        { type: 'single', label: '二、单选题' },
+        { type: 'multi', label: '三、不定项' },
+        { type: 'tf', label: '四、判断题' }
+      ];
+
+      let html = '';
+      groups.forEach(g => {
+        const list = visible.filter(q => q.type === g.type);
+        if (list.length === 0) return;
+
+        html += `
+          <div>
+            <div class="text-xs font-bold text-slate-500 mb-2">${g.label} (${list.length})</div>
+            <div class="grid grid-cols-6 gap-1.5">
+              ${list.map(q => {
+                const res = evaluateQuestion(q, answersMap[q.id]);
+                const isGraded = state.mode === 'memorize'
+                  ? false
+                  : (state.mode === 'exam' ? state.examSubmitted : !!checkedMap[q.id]);
+
+                let btnCls = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                if (isGraded) {
+                  btnCls = res.isCorrect
+                    ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+                    : 'bg-rose-500 text-white hover:bg-rose-600';
+                } else if (res.answered) {
+                  btnCls = 'bg-skyaccent-500 text-white hover:bg-skyaccent-600';
+                }
+
+                return `<button onclick="scrollToQuestion('${q.id}')" class="h-8 rounded-lg text-xs font-bold transition-all ${btnCls}">${q.num}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = '<p class="text-xs text-slate-400 text-center py-4">暂无题目</p>';
+      }
+
+      document.getElementById('desktop-answer-sheet').innerHTML = html;
+      document.getElementById('mobile-answer-sheet').innerHTML = html;
+    }
+
+    function renderAll() {
+      renderHeaderAndToolbar();
+      renderQuestions();
+      renderAnswerSheet();
+    }
+
+    /**
+     * =========================================================================
+     * 6. 用户作答交互处理
+     * =========================================================================
+     */
+    function handleFillInput(qId, blankIdx, value) {
+      const map = getCurrentAnswersMap();
+      if (!Array.isArray(map[qId])) map[qId] = [];
+      map[qId][blankIdx] = value;
+      if (state.mode === 'practice') saveState();
+      updateStatsBar();
+      renderAnswerSheet();
+    }
+
+    function handleMultiBlankSelect(qId, blankIdx, value) {
+      const map = getCurrentAnswersMap();
+      if (!Array.isArray(map[qId])) map[qId] = [];
+      map[qId][blankIdx] = value;
+      if (state.mode === 'practice') saveState();
+      updateStatsBar();
+      renderAnswerSheet();
+    }
+
+    function handleSingleSelect(qId, key) {
+      const map = getCurrentAnswersMap();
+      map[qId] = key;
+      // 顺序刷题/错题本下，普通单选题选完直接即时判分
+      if (state.mode === 'practice' || state.mode === 'wrong') {
+        const checkedMap = getCurrentCheckedMap();
+        checkedMap[qId] = true;
+        const q = QUESTIONS.find(item => item.id === qId);
+        if (!evaluateQuestion(q, key).isCorrect) {
+          addWrongId(qId);
+        }
+        saveState();
+      }
+      renderQuestions();
+      updateStatsBar();
+      renderAnswerSheet();
+    }
+
+    function handleMultiToggle(qId, key) {
+      const map = getCurrentAnswersMap();
+      let arr = Array.isArray(map[qId]) ? [...map[qId]] : [];
+      if (arr.includes(key)) {
+        arr = arr.filter(k => k !== key);
+      } else {
+        arr.push(key);
+      }
+      map[qId] = arr;
+      if (state.mode === 'practice') saveState();
+      renderQuestions();
+      updateStatsBar();
+      renderAnswerSheet();
+    }
+
+    function handleTFSelect(qId, val) {
+      const map = getCurrentAnswersMap();
+      map[qId] = val;
+      if (state.mode === 'practice' || state.mode === 'wrong') {
+        const checkedMap = getCurrentCheckedMap();
+        checkedMap[qId] = true;
+        const q = QUESTIONS.find(item => item.id === qId);
+        if (!evaluateQuestion(q, val).isCorrect) {
+          addWrongId(qId);
+        }
+        saveState();
+      }
+      renderQuestions();
+      updateStatsBar();
+      renderAnswerSheet();
+    }
+
+    function checkSingleQuestion(qId) {
+      const q = QUESTIONS.find(item => item.id === qId);
+      const map = getCurrentAnswersMap();
+      const checkedMap = getCurrentCheckedMap();
+      const res = evaluateQuestion(q, map[qId]);
+      checkedMap[qId] = true;
+      if (!res.isCorrect) {
+        addWrongId(qId);
+      }
+      if (state.mode === 'practice') saveState();
+      renderQuestions();
+      updateStatsBar();
+      renderAnswerSheet();
+    }
+
+    /**
+     * =========================================================================
+     * 7. 模拟考试交卷与成绩报告
+     * =========================================================================
+     */
+    function submitExam(auto = false) {
+      const doSubmit = () => {
+        stopExamTimer();
+        state.examSubmitted = true;
+
+        const breakdown = {
+          fill: { name: '填空题', earned: 0, total: 20 },
+          single: { name: '单选题', earned: 0, total: 20 },
+          multi: { name: '不定项', earned: 0, total: 24 },
+          tf: { name: '判断题', earned: 0, total: 36 }
+        };
+
+        let totalScore = 0;
+        QUESTIONS.forEach(q => {
+          const res = evaluateQuestion(q, state.examAnswers[q.id]);
+          totalScore += res.earnedScore;
+          breakdown[q.type].earned += res.earnedScore;
+          if (!res.isCorrect) {
+            addWrongId(q.id);
+          }
+        });
+
+        document.getElementById('report-total-score').textContent = totalScore;
+        const gradeEl = document.getElementById('report-grade-label');
+        if (totalScore >= 90) gradeEl.textContent = '优秀！完全掌握安全运行规范';
+        else if (totalScore >= 80) gradeEl.textContent = '良好！已达到高分通过水平';
+        else if (totalScore >= 60) gradeEl.textContent = '合格，建议重点复习错题本';
+        else gradeEl.textContent = '未达标，请结合解析加强巩固';
+
+        const usedSec = 40 * 60 - Math.max(0, state.examSecondsLeft);
+        const um = Math.floor(usedSec / 60);
+        const us = usedSec % 60;
+        document.getElementById('report-time-used').textContent = `考试用时：${um} 分 ${us} 秒`;
+
+        document.getElementById('report-breakdown').innerHTML = Object.values(breakdown).map(b => {
+          const pct = Math.round((b.earned / b.total) * 100);
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-center">
+              <div class="text-xs text-slate-500 font-medium">${b.name}</div>
+              <div class="text-lg font-extrabold text-ocean-800 mt-0.5">${b.earned} <span class="text-xs font-normal text-slate-400">/ ${b.total}</span></div>
+              <div class="text-[11px] font-semibold mt-0.5 ${pct >= 80 ? 'text-emerald-600' : 'text-amber-600'}">得分率 ${pct}%</div>
+            </div>
+          `;
+        }).join('');
+
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(auto ? '考试时间到，已自动交卷！' : '交卷成功，已生成成绩报告');
+      };
+
+      if (auto) {
+        doSubmit();
+      } else {
+        const answeredCount = QUESTIONS.filter(q => evaluateQuestion(q, state.examAnswers[q.id]).answered).length;
+        const unans = QUESTIONS.length - answeredCount;
+        const msg = unans > 0
+          ? `您还有 ${unans} 道题未作答，确定要现在交卷并评分吗？`
+          : '全部 65 道题均已作答，确定现在交卷并查看成绩报告吗？';
+        openModal('确认交卷', msg, doSubmit);
+      }
+    }
+
+    function resetExam() {
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examSecondsLeft = 40 * 60;
+      startExamTimer();
+      renderAll();
+      showToast('已重新开始40分钟模拟考试');
+    }
+
+    /**
+     * =========================================================================
+     * 8. 滚动定位与事件绑定
+     * =========================================================================
+     */
+    function scrollToQuestion(qId) {
+      document.getElementById('mobile-sheet-drawer').classList.add('hidden');
+      const el = document.getElementById(`q-card-${qId}`);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 125;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        el.classList.remove('pulse-focus');
+        void el.offsetWidth;
+        el.classList.add('pulse-focus');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 绑定导航栏模式切换
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+
+    // 绑定题型筛选
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    // 交卷与重考按钮
+    document.getElementById('btn-submit-exam').addEventListener('click', () => submitExam(false));
+    document.getElementById('btn-retake-exam').addEventListener('click', () => {
+      openModal('重新开始模考', '确定要清空本次模考成绩并重新开始 40 分钟倒计时吗？', resetExam);
+    });
+
+    // 重置当前作答
+    document.getElementById('btn-reset-current').addEventListener('click', () => {
+      if (state.mode === 'exam') {
+        openModal('重置模拟考试', '确定要清空当前模拟考试的所有作答并重置 40 分钟倒计时吗？', resetExam);
+      } else if (state.mode === 'wrong') {
+        openModal('重置错题重做记录', '确定要清空当前错题本页面的重做选项吗？（不会删除错题本中的题目）', () => {
+          state.wrongAnswers = {};
+          state.wrongChecked = {};
+          renderAll();
+          showToast('已重置错题本重做状态');
+        });
+      } else {
+        openModal('重置顺序刷题进度', '确定要清空「顺序刷题」中的所有作答记录吗？（错题本不受影响）', () => {
+          state.practiceAnswers = {};
+          state.practiceChecked = {};
+          saveState();
+          renderAll();
+          showToast('已重置顺序刷题作答');
+        });
+      }
+    });
+
+    // 清空错题本
+    document.getElementById('btn-clear-wrong').addEventListener('click', () => {
+      if (state.wrongIds.length === 0) return;
+      openModal('清空错题本', '确定要清空全部已收录的错题吗？此操作不可撤销。', () => {
+        state.wrongIds = [];
+        state.wrongAnswers = {};
+        state.wrongChecked = {};
+        saveState();
+        renderAll();
+        showToast('错题本已清空');
+      });
+    });
+
+    // 移动端抽屉控制
+    document.getElementById('btn-mobile-sheet').addEventListener('click', () => {
+      document.getElementById('mobile-sheet-drawer').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-mobile-sheet').addEventListener('click', () => {
+      document.getElementById('mobile-sheet-drawer').classList.add('hidden');
+    });
+    document.getElementById('mobile-sheet-backdrop').addEventListener('click', () => {
+      document.getElementById('mobile-sheet-drawer').classList.add('hidden');
+    });
+
+    // 初始化启动
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
