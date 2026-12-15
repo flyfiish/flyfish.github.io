@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qianhui Li | 个人主页 · 厦门大学</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #334155;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* 顶部栏 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .site-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .site-brand span {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 个人名片区 */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+    }
+
+    .hero-info h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    /* 通用板块 */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .about-text p + p {
+      margin-top: 12px;
+    }
+
+    /* 研究方向网格 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .research-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .research-item h3 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .research-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* 教育经历时间线 */
+    .timeline {
+      list-style: none;
+    }
+
+    .timeline li {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid var(--border);
+      padding-bottom: 18px;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .timeline-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 2px 0;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* 在线工具与子页面入口 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .page-card {
+      display: block;
+      text-decoration: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: all 0.2s ease;
+    }
+
+    .page-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .page-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .page-card h3 {
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .page-card .arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .page-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 36px;
+    }
+
+    /* 复制提示气泡 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 700px) {
+      .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+      }
+
+      .hero-tags, .hero-actions {
+        justify-content: center;
+      }
+
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/" class="site-brand">xmulqh<span>.com</span></a>
+      <button class="theme-btn" id="themeToggle" type="button">切换深色模式</button>
+    </header>
+
+    <!-- 个人信息卡片 -->
+    <div class="hero-card">
+      <div class="avatar">LQH</div>
+      <div class="hero-info">
+        <h1>Qianhui Li</h1>
+        <div class="hero-subtitle">厦门大学 · 博士研究生 (PhD Student, Xiamen University)</div>
+        <div class="hero-tags">
+          <span class="tag">胎盘发育生物学</span>
+          <span class="tag">滋养层干细胞 (hTSC)</span>
+          <span class="tag">单细胞转录组学</span>
+          <span class="tag">生物信息学</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" onclick="copyEmail()">复制学术邮箱</button>
+          <a class="btn" href="https://github.com/flyfiish" target="_blank" rel="noopener">GitHub 主页</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于我 -->
+    <section>
+      <h2>关于我 · About Me</h2>
+      <div class="about-text">
+        <p>
+          你好！我是目前就读于<strong>厦门大学</strong>的博士研究生，主要从事母胎界面与胎盘发育生物学方向的基础研究。
+        </p>
+        <p>
+          我的研究结合了<strong>生物信息学分析</strong>（单细胞转录组学 scRNA-seq / snRNA-seq 数据挖掘）与<strong>分子细胞生物学实验</strong>（CRISPR 筛选、载体构建、双重组酶遗传谱系示踪小鼠模型），致力于解析人滋养层干细胞（hTSC）干性维持的分子调控网络及妊娠相关疾病的发病机制。
+        </p>
+      </div>
+    </section>
+
+    <!-- 研究方向 -->
+    <section>
+      <h2>研究方向 · Research Interests</h2>
+      <div class="grid-3">
+        <div class="research-item">
+          <h3>胎盘发育与干性调控</h3>
+          <p>聚焦 RNA 结合蛋白（RBP）与表观转录调控因子在人滋养层干细胞自我更新及分化中的功能机制。</p>
+        </div>
+        <div class="research-item">
+          <h3>单细胞生信数据挖掘</h3>
+          <p>整合健康与子痫前期、复发性流产等胎盘单细胞图谱，解析母胎界面细胞互作与微环境重塑。</p>
+        </div>
+        <div class="research-item">
+          <h3>分子工具与谱系示踪</h3>
+          <p>构建慢病毒表达载体及 Cre-loxP / Dre-rox 双重组酶小鼠模型，示踪体内滋养层与内皮细胞互作。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section>
+      <h2>教育背景 · Education</h2>
+      <ul class="timeline">
+        <li>
+          <div class="timeline-date">2026.09 – 至今</div>
+          <div class="timeline-title">厦门大学 (Xiamen University)</div>
+          <div class="timeline-desc">博士研究生 · 生物学 / 胎盘发育与母胎医学方向</div>
+        </li>
+        <li>
+          <div class="timeline-date">2023.09 – 2026.06</div>
+          <div class="timeline-title">南京师范大学 (Nanjing Normal University)</div>
+          <div class="timeline-desc">理学硕士 · 细胞与分子生物学</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 在线工具与子页面导航 -->
+    <section>
+      <h2>在线工具与子页面 · Pages & Tools</h2>
+      <div class="grid-2">
+        <!-- 新增子页面时，复制下面一个 <a class="page-card"> 代码块并修改 href 文件名即可 -->
+        <a class="page-card" href="/primer.html">
+          <div class="page-card-header">
+            <h3>过表达引物自动设计工具</h3>
+            <span class="arrow">→</span>
+          </div>
+          <p>支持 GenBank / FASTA 质粒图谱解析、酶切位点识别与同源重组引物 Tm 值计算。</p>
+        </a>
+
+        <a class="page-card" href="/quiz.html">
+          <div class="page-card-header">
+            <h3>实验动物安全运行自测练习</h3>
+            <span class="arrow">→</span>
+          </div>
+          <p>屏障环境与普通环境动物实验室安全运行规范在线刷题网页。</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Qianhui Li · Hosted on GitHub Pages · Contact: qianhui_li@nnu.edu.cn
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已复制邮箱：qianhui_li@nnu.edu.cn</div>
+
+  <script>
+    // 深色/浅色主题切换
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "切换浅色模式";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "切换深色模式";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "切换浅色模式";
+      }
+    });
+
+    // 一键复制邮箱
+    function copyEmail() {
+      const email = "qianhui_li@nnu.edu.cn";
+      navigator.clipboard.writeText(email).then(() => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2400);
+      });
+    }
+  </script>
+</body>
+</html>
